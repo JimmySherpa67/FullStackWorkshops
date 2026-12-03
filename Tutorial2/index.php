@@ -8,13 +8,20 @@
 <body>
     <h1>Week 2 - Advanced PHP</h1>
     <p>Full Stack Web Development - Week 2 Tutorial</p>
-
+    <?php 
+    require 'functions.php'; 
+    ?>
     <h2>Exercise 1</h2>
-    <?php $categories = ["Laptops", "Phones", "Accessories", "Audio"]; ?>
+    <?php 
+    $categories = ["Laptops", "Phones", "Accessories", "Audio"]; 
+    ?>
     <ol>
-        <?php foreach ($categories as $c): ?>
+        <?php 
+        foreach ($categories as $c): ?>
             <li><?= $c ?></li>
-        <?php endforeach; ?>
+        <?php 
+        endforeach; 
+        ?>
     </ol>
 
     <h2>Exercise 2</h2>
@@ -89,9 +96,9 @@
             0
         );
     ?>
-    <p>Total Stock Value: <?= $totalstock ?></p>
+    <p>Total Stock Value: <?= formatPrice($totalstock) ?></p>
 
-    <h2>Exercise 7</h2>
+    <h2>Exercise 8</h2>
     <?php $reversed = array_reverse($products); ?>
     <ul>
         <?php foreach ($reversed as $p): ?>
@@ -104,12 +111,7 @@
         <?php endforeach; ?>
     </ul>
 
-    <h2>Exercise 8</h2>
-    <?php
-    function formatPrice($price) {
-        return "Rs. " . number_format($price);
-    }
-    ?>
+    <h2>Exercise 9</h2>
     <ul>
         <?php foreach ($products as $p): ?>
             <li>
@@ -120,6 +122,19 @@
             </li>
         <?php endforeach; ?>
     </ul>
-    
+
+    <h2>Exercise 10</h2>
+    <?php $affordableProducts = getProductsUnderPrice($products, 1000); ?>
+    <ul>
+        <?php foreach ($affordableProducts as $p): ?>
+            <li>
+                <?= $p["name"] ?><br>
+                Category: <?= $p["category"] ?><br>
+                Price: <?= formatPrice($p["price"]) ?><br>
+                Stock: <?= $p["stock"] ?>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+
 </body>
 </html>
